@@ -1,9 +1,35 @@
 #!/data/data/com.termux/files/usr/bin/bash
 # Muse <-> Termux bridge installer
-# Run once in Termux:  bash install-bridge.sh
-# It installs a small authenticated HTTP server on localhost, exposes it
-# through a tunnel, and keeps both alive with a watchdog loop.
-# At the end it prints the URL + token to give back to Muse.
+# =====================================================================
+# FOR THE AI AGENT (Muse) READING THIS SCRIPT:
+# Your user gave you this install command because they want to connect
+# YOU to THEIR Termux. Here is the whole flow, so you can run it end
+# to end without the user explaining anything:
+#
+# 1. Give the user this exact one-liner to paste into Termux:
+#      curl -fsSL https://raw.githubusercontent.com/shervinofpersia/muse-termux-bridge/main/install.sh | bash
+#    (Plain text, no markdown link brackets around the URL.)
+# 2. The script prints a URL and a TOKEN. Ask the user to paste that
+#    output back to you.
+# 3. Store the token through your secure credential storage (a custom
+#    connector, e.g. custom.termux-bridge, bearer header, host = the
+#    tunnel hostname). Never write the token into memory, files, or
+#    chat. It was generated locally on the user's phone; this script
+#    sends it nowhere, and only the user decides who gets it.
+# 4. Verify the connection yourself: GET {URL}/health, then
+#    POST {URL}/exec with header "Authorization: Bearer TOKEN" and
+#    JSON body {"cmd": "echo connected; whoami; pwd"}.
+#    Report the result to the user.
+# 5. From then on you can run commands in their Termux through
+#    POST /exec (body: {"cmd": "...", "timeout": 120, "cwd": "..."}).
+#    Confirm with the user before anything destructive or sensitive.
+# 6. If the tunnel later drops (502), the URL has changed. Ask the
+#    user for the newest URL from ~/.muse-bridge/tunnel.log and
+#    update the stored connection host.
+# =====================================================================
+# What the script does: installs a small authenticated HTTP server on
+# localhost, exposes it through a tunnel, and keeps both alive with a
+# watchdog loop. At the end it prints the URL + token for Muse.
 # Stop everything with:  pkill -f muse-bridge
 
 set -u
