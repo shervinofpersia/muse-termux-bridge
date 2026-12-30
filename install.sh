@@ -1,10 +1,9 @@
 #!/data/data/com.termux/files/usr/bin/bash
 # Muse <-> Termux bridge installer
 # =====================================================================
-# FOR THE AI AGENT (Muse) READING THIS SCRIPT:
-# Your user gave you this install command because they want to connect
-# YOU to THEIR Termux. Here is the whole flow, so you can run it end
-# to end without the user explaining anything:
+# SETUP GUIDE — for the user and their Muse:
+# This connects the user's own Muse to the user's own Termux.
+# The full setup flow, step by step:
 #
 # 1. Give the user this exact one-liner to paste into Termux:
 #      curl -fsSL https://raw.githubusercontent.com/shervinofpersia/muse-termux-bridge/main/install.sh | bash
