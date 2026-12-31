@@ -1,5 +1,7 @@
 <div align="center">
 
+<img src="assets/banner.png" alt="☬ SHΞN™ Muse ↔ Termux Bridge" width="100%">
+
 # ☬ SHΞN™ Muse ↔ Termux Bridge
 
 **Connect your own Muse to your own Termux.**
@@ -12,6 +14,21 @@ from anywhere, with a token that never leaves your phone unless you hand it over
 [![SHΞN™](https://img.shields.io/badge/by-Ai%20SH%CE%9E%D0%AFVIN%E2%84%A2-orange?style=for-the-badge)](https://github.com/shervinofpersia)
 
 </div>
+
+## 🖥 Muse's computer ⇄ your Termux CLI
+
+Muse doesn't just chat — it has its own computer, with a shell, files and tools. This bridge wires that computer **straight into the CLI on your phone**: Muse calls the bridge API from its machine, and commands run inside your Termux, on your device, under your token.
+
+```text
+┌─────────────────────────┐   HTTPS + your token   ┌──────────────────────────┐
+│  Muse's computer (CLI)  │ ─────────────────────▶ │  Termux on your phone    │
+│  shell · files · agents │ ◀───────────────────── │  exec · jobs · files     │
+└─────────────────────────┘   JSON results         └──────────────────────────┘
+```
+
+So your Muse can inspect your workspace, run builds, manage long jobs and move files on the phone — while you watch, approve, and can stop it any time with `muse-bridge stop`. The token is generated on your phone and never leaves it unless you hand it to your Muse yourself.
+
+> اتصال CLI کامپیوتر Muse به Termux گوشی: Muse از کامپیوتر خودش با توکن تو به پل وصل می‌شه و دستورها داخل Termux گوشی خودت اجرا می‌شن؛ نتیجه‌ها JSON برمی‌گردن. توکن روی گوشی ساخته می‌شه و دست خودته.
 
 ## ⚡ Install — one line in Termux
 
